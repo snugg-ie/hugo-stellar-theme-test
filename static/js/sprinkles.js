@@ -25,13 +25,13 @@ function changeLogo(path) {
 	changeFavicon(path)
 }
 
-// Return the southern hemisphere season for a date
+// Return the northern hemisphere season for a date (UK: Dec-Feb is winter)
 // If no date provided, uses current system date
 function getSeason(d) {
 	d = d || new Date();
 	var mon = d.getMonth() + 1; // Adjust to be indexed from 1
 	var day = d.getDate();
-	var seasons = ['summer', 'autumn', 'winter', 'spring'];
+	var seasons = ['winter', 'spring', 'summer', 'autumn'];
 
 	// Do silly seasons here
 	if (mon == 2) {
