@@ -37,33 +37,33 @@ function getSeason(d) {
 	if (mon == 2) {
 		if (day >= 0 && day <= 10) {
 			changeLogo("/images/sprinkles/vector/sprinkles.svg");
-			return 'It is close to my birthday!';
+			return 'birthday';
 		}
 	}
 	//if (mon == 4) {
 	//	if (day >= 0 && day <= 10) {
 	//		changeLogo("/images/sprinkles/vector/sprinkles-easter.svg");
-	//		return 'It is easter season!';
+	//		return 'easter';
 	//	}
 	//}
 	if (mon == 10) {
 		if (day == 31) {
 			changeLogo("/images/sprinkles/vector/sprinkles-halloween-ghost.svg");
-			return 'It is halloween today!';
+			return 'halloween-day';
 		}
 		if (day >= 13 && day <= 30) {
 			changeLogo("/images/sprinkles/vector/sprinkles-halloween-ghost.svg");
-			return 'It is the halloween season!';
+			return 'halloween';
 		}
 	}
 	if (mon == 12) {
 		if (day >= 13 && day <= 27) {
 			changeLogo("/images/sprinkles/vector/sprinkles-christmas.svg");
-			return 'It is the Christmas season!';
+			return 'christmas';
 		}
 		if (day >= 28 && day <= 31) {
 			changeLogo("/images/sprinkles/vector/sprinkles-christmas.svg");
-			return 'It will be New Year\'s day soon!';
+			return 'new-year';
 		}
 	}
 
@@ -72,9 +72,20 @@ function getSeason(d) {
 	return seasons[mon];
 }
 
-console.log('Sprinkles: ' + getSeason()); // Currently it is summer
+// getSeason() returns a short key that is also used as a class on <body>, so it
+// must be a single word with no spaces (classList.add throws on spaces).
+var seasonMessages = {
+	'birthday': 'It is close to my birthday!',
+	'halloween-day': 'It is halloween today!',
+	'halloween': 'It is the halloween season!',
+	'christmas': 'It is the Christmas season!',
+	'new-year': 'It will be New Year\'s day soon!',
+	'easter': 'It is easter season!'
+};
 
+var season = getSeason();
+console.log('Sprinkles: ' + (seasonMessages[season] || 'It is ' + season));
 
 $(document).ready(function() {
-	document.body.classList.add(getSeason());
+	document.body.classList.add(season);
 });

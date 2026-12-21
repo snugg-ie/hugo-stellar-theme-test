@@ -88,8 +88,14 @@
 						.each(function() {
 
 							var	$this = $(this),
-								id = $this.attr('href'),
-								$section = $(id);
+								id = $this.attr('href');
+
+							// Not an in-page #section link (e.g. the logo's "/")? Bail before $(id),
+							// which throws a selector syntax error on plain paths.
+								if (!id || id.charAt(0) != '#' || id.length < 2)
+									return;
+
+							var	$section = $(id);
 
 							// No section for this link? Bail.
 								if ($section.length < 1)
