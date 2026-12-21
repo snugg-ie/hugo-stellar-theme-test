@@ -1349,6 +1349,29 @@ body.force-theme-dark .sprinkle-divider,
    shift the post grid down. min-height should roughly match the live widget. */
 .snuggle-status {
 	min-height: 7em;
+	max-width: 100%;
+}
+
+/* The status sits inside a .button, which forces white-space: nowrap, so long
+   statuses ran off the edge of the card. Let the text wrap, and let flex children
+   shrink below their content width so wrapping can actually happen. */
+.snuggle-status,
+.snuggle-status * {
+	white-space: normal !important;
+}
+
+.snuggle-status .statuslol {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+/* .button also sets line-height: 2.75em (one-line buttons), which spaces wrapped
+   lines far apart; use normal text spacing inside the status instead. */
+.snuggle-status .statuslol_content {
+	min-width: 0;
+	line-height: 1.5;
+	overflow-wrap: break-word;
 }
 
 .snuggle-status:not(:has(.statuslol)) {
